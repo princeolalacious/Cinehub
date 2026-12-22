@@ -124,7 +124,7 @@ function MovieInfo({ movie, director, writer, certification, hasTrailer, onWatch
             href={movie.homepage}
             target="_blank"
             rel="noreferrer"
-            className="flex h-12 items-center gap-2 rounded-xl bg-royal px-5 text-sm font-semibold text-[#dce3ff] hover:brightness-110"
+            className="flex h-12 items-center gap-2 rounded-xl bg-royal px-5 text-sm font-semibold text-[#f1f5ff] hover:brightness-110"
           >
             <Icon name="open_in_new" className="text-xl" />
             Official Site
@@ -137,7 +137,11 @@ function MovieInfo({ movie, director, writer, certification, hasTrailer, onWatch
           className="flex h-12 items-center gap-2 rounded-xl bg-surface-3 px-4 text-sm font-semibold text-muted hover:bg-line"
         >
           <Icon name="share" className="text-xl" />
-          {copied && <span className="text-xs">Link copied</span>}
+          {copied && (
+            <span role="status" className="text-xs">
+              Link copied
+            </span>
+          )}
         </button>
       </div>
     </div>

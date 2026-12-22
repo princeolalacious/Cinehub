@@ -3,7 +3,6 @@ import Hero from "../components/Hero";
 import GenreFilter from "../components/GenreFilter";
 import PopularMovies from "../components/PopularMovies";
 import TrendingThisWeek from "../components/TrendingThisWeek";
-import PassBanner from "../components/PassBanner";
 import { getPopularMovies, getTrendingMovies } from "../api/tmdb";
 import { useGenres } from "../context/GenresContext";
 
@@ -39,7 +38,7 @@ function HomePage() {
   }, [selectedGenre]);
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
       {error && (
         <p
           role="alert"
@@ -58,7 +57,6 @@ function HomePage() {
         />
         <PopularMovies movies={popularMovies} />
         <TrendingThisWeek movies={trendingMovies} />
-        <PassBanner />
       </div>
     </main>
   );

@@ -13,7 +13,7 @@
   --color-footer: #0b0e17;
 
   --color-gold: #ffc400;      /* main accent */
-  --color-gold-dark: #6d5300; /* text on gold buttons */
+  --color-gold-dark: #10131c; /* text on gold buttons */
   --color-gold-hover: #d99f00; /* primary button hover */
   --color-ink: #e0e2ef;       /* main text */
   --color-muted: #d3c5ab;     /* secondary text */
@@ -38,8 +38,9 @@ body {
 
 /* Visible blue focus ring on every control (from the handoff spec) */
 :focus-visible {
-  outline: 2px solid #3478f6;
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-page);
 }
 
 /* Respect "reduce motion" settings: remove animations and transitions */

@@ -11,11 +11,6 @@ export function getYear(date) {
   return date ? date.slice(0, 4) : ''
 }
 
-// 8.4 -> 84 (shown as "84% Match")
-export function getMatchPercent(voteAverage) {
-  return Math.round((voteAverage || 0) * 10)
-}
-
 // Finds the US age rating (PG-13, R, ...) inside the movie details
 export function getCertification(details) {
   const us = details?.release_dates?.results?.find((r) => r.iso_3166_1 === 'US')

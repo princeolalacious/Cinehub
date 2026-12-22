@@ -114,7 +114,7 @@ function FavoritesPage() {
   const chipBase = 'rounded-lg px-4 py-2 text-xs'
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
       <div className="flex flex-col gap-10">
         {/* Breadcrumb + "saved on this device" */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -213,6 +213,7 @@ function FavoritesPage() {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setGenreFilter(null)}
+                  aria-pressed={activeGenre === null}
                   className={`${chipBase} ${activeGenre === null ? 'bg-gold font-bold text-gold-dark' : 'bg-surface-2 font-medium text-muted'}`}
                 >
                   All ({favorites.length})
@@ -221,6 +222,7 @@ function FavoritesPage() {
                   <button
                     key={chip.id}
                     onClick={() => setGenreFilter(chip.id)}
+                    aria-pressed={activeGenre === chip.id}
                     className={`${chipBase} ${activeGenre === chip.id ? 'bg-gold font-bold text-gold-dark' : 'bg-surface-2 font-medium text-muted'}`}
                   >
                     {chip.name} ({chip.count})

@@ -38,18 +38,22 @@ function Header() {
               <span className="text-gold">Hub</span>
             </p>
             <p className="hidden text-[10px] font-medium text-muted lg:block">
-              Discover movies. Watch. Save.
+              Discover movies. Explore. Save.
             </p>
           </div>
         </Link>
 
         {/* Page links (icons only on small screens) */}
         <nav aria-label="Main" className="flex items-center gap-1">
-          <NavLink to="/" end className={navClass}>
+          <NavLink to="/" end aria-label="Home" className={navClass}>
             <Icon name="home" className="text-xl" />
             <span className="hidden md:inline">Home</span>
           </NavLink>
-          <NavLink to="/favorites" className={navClass}>
+          <NavLink
+            to="/favorites"
+            aria-label={favorites.length ? `Favorites, ${favorites.length} saved` : 'Favorites'}
+            className={navClass}
+          >
             <Icon name="favorite" className="text-xl" />
             <span className="hidden md:inline">Favorites</span>
             {favorites.length > 0 && (
@@ -65,6 +69,7 @@ function Header() {
           <form
             onSubmit={handleSubmit}
             role="search"
+            aria-label="Site-wide movie search"
             className="hidden sm:block"
           >
             <label className="flex h-11 w-52 items-center gap-2 rounded-xl bg-surface px-4 text-muted lg:w-72">
@@ -73,7 +78,7 @@ function Header() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search titles, actors..."
+                placeholder="Search movie titles..."
                 aria-label="Search movies"
                 className="w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-muted"
               />
@@ -83,23 +88,12 @@ function Header() {
           {/* Search icon (small screens) goes to the search page */}
           <Link
             to="/search"
-            aria-label="Search"
+            aria-label="Search movies"
             className="flex size-10 items-center justify-center rounded-xl bg-surface text-xl text-muted sm:hidden"
           >
             <Icon name="search" />
           </Link>
 
-          <button
-            aria-label="Notifications"
-            className="relative hidden size-10 items-center justify-center rounded-xl border border-line bg-surface text-xl text-muted hover:text-gold sm:flex"
-          >
-            <Icon name="notifications" />
-            <span className="absolute right-2 top-2 size-2 rounded-full bg-gold" />
-          </button>
-
-          <div className="hidden size-8 items-center justify-center rounded-full bg-[#ffe6b3] text-lg text-[#3f2e00] sm:flex">
-            <Icon name="person" />
-          </div>
         </div>
       </div>
     </header>

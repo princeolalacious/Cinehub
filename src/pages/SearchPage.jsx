@@ -159,10 +159,15 @@ function SearchPage() {
   const to = (page - 1) * PAGE_SIZE + results.length
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
       <div className="flex flex-col gap-10">
         {/* Search box */}
-        <form onSubmit={handleSubmit} role="search" className="flex flex-col gap-3">
+        <form
+          onSubmit={handleSubmit}
+          role="search"
+          aria-label="Search the movie database"
+          className="flex flex-col gap-3"
+        >
           <label className="flex h-14 items-center gap-3 rounded-xl bg-surface-3 px-4">
             <Icon name="search" className="text-2xl text-gold" />
             <input
@@ -237,7 +242,10 @@ function SearchPage() {
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-bold text-gold">Search Query</span>
-                  <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-gold-dark">
+                  <span
+                    role="status"
+                    className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-gold-dark"
+                  >
                     Found: {total.toLocaleString()} {total === 1 ? 'movie' : 'movies'}
                   </span>
                 </div>
@@ -263,6 +271,7 @@ function SearchPage() {
                     </span>
                     <button
                       onClick={() => setGenreFilter(null)}
+                      aria-pressed={genreFilter === null}
                       className={`${chipBase} ${genreFilter === null ? 'bg-gold font-bold text-gold-dark' : 'bg-surface-2 font-medium text-muted'}`}
                     >
                       All ({results.length})
@@ -271,6 +280,7 @@ function SearchPage() {
                       <button
                         key={chip.id}
                         onClick={() => setGenreFilter(chip.id)}
+                        aria-pressed={genreFilter === chip.id}
                         className={`${chipBase} ${genreFilter === chip.id ? 'bg-gold font-bold text-gold-dark' : 'bg-surface-2 font-medium text-muted'}`}
                       >
                         {chip.name}
@@ -285,7 +295,7 @@ function SearchPage() {
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
-                    <p className="text-sm font-bold">Top Direct Matches</p>
+                    <p className="text-sm font-bold">Results</p>
                     <p className="text-gold">
                       {from}–{to} of {total.toLocaleString()}
                     </p>
@@ -336,7 +346,7 @@ function SearchPage() {
               <section className="flex flex-col gap-5">
                 <div>
                   <h2 className="text-lg font-bold">More Like “{firstResult.title}”</h2>
-                  <p className="text-xs text-muted">Frequently co-viewed and narrative-linked titles</p>
+                  <p className="text-xs text-muted">Similar titles suggested by TMDB</p>
                 </div>
                 <MovieGrid movies={similar.slice(0, 6)} />
               </section>

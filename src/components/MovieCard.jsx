@@ -3,7 +3,7 @@ import Icon from './Icon'
 import { IMAGE_URL } from '../api/tmdb'
 import { useFavorites } from '../context/FavoritesContext'
 import { useGenres } from '../context/GenresContext'
-import { getMatchPercent, getYear } from '../utils/format'
+import { getYear } from '../utils/format'
 
 // One poster card. Click it to open the details page.
 // The heart button saves the movie to favorites.
@@ -31,9 +31,6 @@ function MovieCard({ movie }) {
               <Icon name="movie" />
             </div>
           )}
-          <span className="absolute left-2.5 top-2.5 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-bold text-mint">
-            {getMatchPercent(movie.vote_average)}%
-          </span>
         </div>
 
         {/* Title, genres, rating + year */}

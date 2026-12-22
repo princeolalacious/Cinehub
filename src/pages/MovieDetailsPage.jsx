@@ -57,7 +57,7 @@ function MovieDetailsPage() {
 
   if (status === 'loading') {
     return (
-      <main className="flex-1 pb-16" role="status" aria-label="Loading movie">
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-16" role="status" aria-label="Loading movie">
         <div className="h-[348px] animate-pulse bg-surface-2 md:h-[420px]" />
         <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-[300px_1fr] md:gap-12">
           <div className="-mt-24 aspect-2/3 w-full max-w-[300px] animate-pulse rounded-xl bg-surface-3 md:-mt-40" />
@@ -73,7 +73,7 @@ function MovieDetailsPage() {
 
   if (status === 'error') {
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
         <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-6 text-sm text-red-300">
           <p className="font-bold">We couldn’t load this movie</p>
           <p className="mt-1">{errorMessage}</p>
@@ -101,7 +101,7 @@ function MovieDetailsPage() {
   ]
 
   return (
-    <main className="flex-1 pb-16">
+    <main id="main-content" tabIndex={-1} className="flex-1 pb-16">
       <MovieBackdrop movie={movie} />
 
       <div className="mx-auto max-w-7xl px-6">
@@ -120,7 +120,7 @@ function MovieDetailsPage() {
         <section className="mt-16 flex flex-col gap-8">
           <MovieTabs tabs={tabs} activeTab={activeTab} onChange={changeTab} />
 
-          <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
+          <div id="tab-panel" role="tabpanel" tabIndex={0} aria-labelledby={`tab-${activeTab}`}>
             {activeTab === 'overview' && (
               <OverviewTab movie={movie} cast={cast} crew={crew} onShowCast={() => changeTab('cast')} />
             )}

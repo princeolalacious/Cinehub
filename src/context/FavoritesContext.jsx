@@ -1,13 +1,23 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'cinescope:favorites:v1'
+const STORAGE_KEY = 'cinehub:favorites:v1'
+const LEGACY_STORAGE_KEY = 'cinescope:favorites:v1'
 const FavoritesContext = createContext(null)
+
+function parseFavorites(value) {
+  try {
+    const data = JSON.parse(value || '[]')
+    return Array.isArray(data) ? data.filter((m) => m && typeof m.id === 'number') : []
+  } catch {
+    return []
+  }
+}
 
 // Read saved movies from the browser. If anything is wrong, start with an empty list.
 function loadFavorites() {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    return Array.isArray(data) ? data.filter((m) => m && typeof m.id === 'number') : []
+    const saved = localStorage.getItem(LEGACY_STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY)
+    return parseFavorites(saved)
   } catch {
     return []
   }
@@ -33,7 +43,9 @@ export function FavoritesProvider({ children }) {
   // Save to the browser whenever the list changes.
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites))
+      const saved = JSON.stringify(favorites)
+      localStorage.setItem(STORAGE_KEY, saved)
+      localStorage.setItem(LEGACY_STORAGE_KEY, saved)
     } catch {
       // storage can be full or blocked - the app still works, it just won't remember
     }
@@ -42,7 +54,9 @@ export function FavoritesProvider({ children }) {
   // Keep other open tabs in sync.
   useEffect(() => {
     function handleStorage(event) {
-      if (event.key === STORAGE_KEY) setFavorites(loadFavorites())
+      if (event.key === STORAGE_KEY || event.key === LEGACY_STORAGE_KEY) {
+        setFavorites(loadFavorites())
+      }
     }
     window.addEventListener('storage', handleStorage)
     return () => window.removeEventListener('storage', handleStorage)

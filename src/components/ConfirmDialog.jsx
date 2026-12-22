@@ -42,19 +42,21 @@ function ConfirmDialog({ open, title, message, confirmLabel, onConfirm, onCancel
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onCancel}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div
         ref={dialogRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        onClick={(e) => e.stopPropagation()}
+        aria-describedby="confirm-description"
         className="w-full max-w-sm rounded-2xl bg-surface p-6 shadow-[0_20px_60px_rgba(0,0,0,.5)]"
       >
         <h2 id="confirm-title" className="text-lg font-bold">
           {title}
         </h2>
-        <p className="mt-2 text-sm text-muted">{message}</p>
+        <p id="confirm-description" className="mt-2 text-sm text-muted">
+          {message}
+        </p>
         <div className="mt-6 flex justify-end gap-3">
           <button
             ref={cancelRef}

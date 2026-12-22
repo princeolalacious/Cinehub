@@ -1,6 +1,5 @@
 import Icon from '../Icon'
 import { IMAGE_URL } from '../../api/tmdb'
-import { getMatchPercent } from '../../utils/format'
 
 // Big poster on the left. If the movie has a trailer, the play button opens the Trailers tab.
 function MoviePoster({ movie, hasTrailer, onWatchTrailer }) {
@@ -15,15 +14,11 @@ function MoviePoster({ movie, hasTrailer, onWatchTrailer }) {
           </div>
         )}
 
-        <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-mint">
-          {getMatchPercent(movie.vote_average)}% Match <Icon name="verified" className="text-sm" />
-        </span>
-
         {hasTrailer && (
           <button
             onClick={onWatchTrailer}
             aria-label="Play trailer"
-            className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/20 hover:bg-black/30"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/20 hover:bg-black/30 focus-visible:bg-black/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold"
           >
             <span className="flex size-16 items-center justify-center rounded-full bg-gold text-4xl text-gold-dark">
               <Icon name="play_arrow" />

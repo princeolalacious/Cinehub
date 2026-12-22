@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import { BACKDROP_URL, getMovieDetails } from '../api/tmdb'
 import { useFavorites } from '../context/FavoritesContext'
-import { formatRuntime, getCertification, getMatchPercent, getYear } from '../utils/format'
+import { formatRuntime, getCertification, getYear } from '../utils/format'
 
 // "movies" = the few movies we rotate through in the big banner
 function Hero({ movies }) {
@@ -26,8 +26,6 @@ function Hero({ movies }) {
   const saved = isFavorite(movie.id)
   const genres = details?.genres?.slice(0, 2).map((g) => g.name).join(' / ')
   const certification = getCertification(details)
-  const matchPercent = getMatchPercent(movie.vote_average)
-
   function showPrevious() {
     setIndex((index - 1 + movies.length) % movies.length)
   }
@@ -53,9 +51,6 @@ function Hero({ movies }) {
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 rounded-lg bg-black/40 px-3 py-1 text-[11px] font-bold text-gold">
             Now Trending <Icon name="movie_filter" className="text-sm" />
-          </span>
-          <span className="rounded-lg bg-mint/15 px-2.5 py-1 text-[11px] font-bold text-mint">
-            {matchPercent}% Match
           </span>
         </div>
 

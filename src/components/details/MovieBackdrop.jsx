@@ -20,7 +20,10 @@ function MovieBackdrop({ movie }) {
       <div className="absolute inset-0 bg-linear-to-t from-page via-page/60 to-page/30" />
 
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 pt-6">
-        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-xs text-muted">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex min-w-0 items-center gap-2 rounded-lg bg-black/75 px-3 py-2 text-xs text-muted"
+        >
           <Link to="/" className="flex items-center gap-1.5 hover:text-gold">
             <Icon name="arrow_back" className="text-base" />
             Browse
@@ -36,7 +39,7 @@ function MovieBackdrop({ movie }) {
         </nav>
 
         {movie.status && (
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 text-[11px] font-semibold text-mint">
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-mint">
             {movie.status}
             <span className="size-1.5 rounded-full bg-mint" />
           </span>

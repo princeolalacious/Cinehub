@@ -13,6 +13,10 @@ export const PROFILE_URL = 'https://image.tmdb.org/t/p/w185' // actor photos
 // One helper that every request goes through.
 // "signal" lets us cancel a request we no longer need (see AbortController).
 async function get(path, signal) {
+  if (!TOKEN) {
+    throw new Error('Missing TMDB API token. Add VITE_TMDB_TOKEN to .env.local.')
+  }
+
   const response = await fetch(`${BASE_URL}${path}`, {
     signal,
     headers: {
@@ -22,7 +26,7 @@ async function get(path, signal) {
   })
 
   if (!response.ok) {
-    throw new Error(`TMDB request failed (${response.status}). Check your token in .env`)
+    throw new Error(`TMDB request failed (${response.status}). Check your token in .env.local.`)
   }
   return response.json()
 }

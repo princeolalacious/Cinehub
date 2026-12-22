@@ -1,68 +1,135 @@
-# CineHub 🎬
+# 🎬 CineHub - Movie Discovery App
 
-A modern, high-performance web application for discovering trending cinema, exploring curated reels, and tracking top box office hits with real-time match ratings and detailed movie insights.
+**CineHub** is a movie discovery and favorites app powered by [The Movie Database (TMDB)](https://www.themoviedb.org/). Browse popular and trending movies, search by title, explore cast and movie details, watch available trailers, and save favorites in your browser.
 
----
+## Live demo: (https://cinecrush.netlify.app/)
 
-## 🚀 Key Features
+## ✨ Features
 
-- **Featured Spotlight & Reel Slider:** Interactive featured banner highlighting trending blockbusters with direct access to trailers and detailed specs.
-- **Smart Filter & Search:** Real-time search by title or actor, paired with genre and year/rating filters.
-- **Top Box Office & Trending Trackers:** Dynamic lists tracking top-voted movies and box office performance.
-- **Personalized Favorites:** Seamlessly save and manage your personal watchlist.
-- **Pass & Perks System:** Built-in rewards interface for exclusive screening passes.
+- **Popular & Trending Movies:** Browse popular movies and movies trending this week.
+- **Genre Filtering:** Filter the popular movie list by genre.
+- **Movie Search:** Search for movie titles, browse paginated results, and sort by relevance, rating, release date, or title.
+- **Search Filters:** Filter search results by genre or release decade.
+- **Movie Details:** View movie overviews, ratings, release information, cast and crew, production details, similar movies, and available trailers.
+- **Personal Favorites:** Save and remove favorites, sort and filter your collection, and export or share it. Favorites are stored in this browser and are not synced across devices.
+- **Responsive Layout:** Browse CineHub on desktop, tablet, and mobile screen sizes.
+- **Keyboard & Accessibility Support:** Navigate the main sections with a keyboard, use movie detail tabs with arrow keys, and jump directly to the page content.
 
----
+CineHub helps you discover movies and watch Trailers. It does not stream movies, sell tickets, offer screening passes, or provide user accounts.
 
 ## 🛠️ Tech Stack
 
-- **Frontend Framework:** React (Vite)
-- **Styling:** Tailwind CSS / Custom CSS & Material Icons
-- **Data Provider:** [TMDB API](https://www.themoviedb.org/)
+- **Frontend:** React, JavaScript (ES modules), and Vite
+- **Routing:** React Router
+- **Styling:** Tailwind CSS
+- **Linting:** Oxlint
+- **Movie Data & Images:** [TMDB API](https://developer.themoviedb.org/docs)
+- **Local Storage:** Browser `localStorage` for favorites
 
----
+## 📁 Project Structure
 
-## 🧠 Things Learnt
+```text
+CineHub/
+├── index.html                  # App document and page metadata
+├── public/                     # Public static assets and app icon
+├── src/
+│   ├── api/tmdb.js             # TMDB requests and image URL helpers
+│   ├── components/             # Shared layout, movie, and UI components
+│   │   └── details/            # Movie detail sections and tabs
+│   ├── context/                # Shared favorites and genre state
+│   ├── pages/                  # Home, search, movie, favorites, and 404 pages
+│   ├── utils/                  # Formatting and display helpers
+│   ├── App.jsx                 # App routes and shared page layout
+│   ├── index.css               # Tailwind import, theme, and global styles
+│   └── main.jsx                # React app entry point
+├── .env.local                  # Local TMDB token; ignored by Git
+├── package.json                # Dependencies and npm scripts
+└── vite.config.js              # Vite configuration
+```
 
-- **Asynchronous State Management:** Optimized data fetching patterns to deliver instant UI feedback while parsing external API responses.
-- **Responsive UX/UI Architecture:** Mastered dark-mode aesthetic design principles, dynamic layout cards, and smooth transitions for media-heavy interfaces.
-- **Client-Side Storage:** Implemented persistent user watchlist state across browser sessions.
+## About This Project
 
----
+CineHub is built with React and Vite. It fetches movie information from TMDB and displays it in responsive pages. React components, hooks, and context organize the UI and shared state; React Router handles page navigation; browser storage remembers favorites between visits.
 
-## 🥊 Challenges & Solutions
+JavaScript and React concepts used include:
 
-- **API Data Mapping:**
-  - _Challenge:_ Normalizing varied endpoint formats (TMDB genres, ratings, runtime formats).
-  - _Solution:_ Created centralized transformer functions to standardize movie data models before state injection.
-- **Responsive Reel Navigation:**
-  - _Challenge:_ Maintaining smooth transitions and responsive layout across desktop and mobile screens for wide hero sliders.
-  - _Solution:_ Leveraged CSS flex container properties and touch/swipe event handlers for consistent carousel control.
+1. **Components & JSX:** Building reusable pages, movie cards, navigation, and detail sections.
+2. **Props & State:** Passing movie data and updating filters, search results, favorites, and tabs.
+3. **Hooks & Context:** Loading data with effects and sharing genres and favorites across components.
+4. **Arrays & Rendering:** Mapping API results into movie cards, cast lists, and filter options.
+5. **Async / Await / Fetch API:** Requesting and handling movie data from TMDB.
+6. **JSON & Browser Storage:** Reading and saving the favorites collection in `localStorage`.
+7. **URL State & Routing:** Supporting movie detail routes, search queries, pagination, and shareable detail tabs.
+8. **Accessibility & Responsive Design:** Semantic page structure, accessible labels and states, keyboard support, and layouts for different screen sizes.
 
----
+HTML and CSS concepts include semantic elements, responsive layouts, CSS theme variables, Tailwind utility classes, focus styles, and reduced-motion preferences.
 
-## ⚙️ Getting Started
+## Running the Project Locally
+
+**Prerequisites**
+
+- Node.js and npm
+- A modern web browser
+- A TMDB account and API Read Access Token
+
+**Installation & Local Setup**
+
+Clone the repository:
 
 ```bash
-# Clone the repository
-git clone https://github.com/princeolalacious/cinecrush.git
+git clone https://github.com/princeolalacious/CineCrushmovie.git
+```
 
-# Navigate into project directory
-cd cinecrush
+Navigate into the project directory and install dependencies:
 
-# Install dependencies
+```bash
+cd CineCrushmovie
 npm install
+```
 
-# Start development server
+Create a `.env.local` file in the project root:
+
+```env
+VITE_TMDB_TOKEN=your_tmdb_api_read_access_token
+```
+
+Start the local development server:
+
+```bash
 npm run dev
 ```
 
-## 📄 License
+Open the local URL printed by Vite in your browser.
 
-project . Distributed under the MIT License.
+Available scripts:
+
+- `npm run dev` - start the development server.
+- `npm run lint` - check source code with Oxlint.
+- `npm run build` - create a production build in `dist`.
+- `npm run preview` - preview the production build locally.
+
+## 🌐 API Usage
+
+CineHub uses TMDB for movie data, genres, cast and crew, trailers, and movie images. A TMDB API Read Access Token is read from `VITE_TMDB_TOKEN` in `.env.local`; that file is ignored by Git.
+
+**Important:** Vite variables prefixed with `VITE_` are embedded in the client-side app and can be seen by site visitors. Keeping the token in `.env.local` prevents committing the local value to Git, but does not make it private in a deployed frontend. Use a server-side API proxy and appropriate access controls if the token must remain private.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images are provided by TMDB and remain the property of their respective rights holders.
+
+## What I Learned
+
+Building CineHub helped me practice connecting a React interface to a third-party API, organizing reusable components, managing asynchronous loading and error states, keeping favorites in browser storage, and supporting search and navigation through URL state.
+
+## Challenges
+
+1. **Normalizing movie information:** Different TMDB endpoints return different fields. Shared helpers and components keep movie information consistent across pages.
+2. **Asynchronous requests:** Search and detail requests can change as users navigate. Abortable requests prevent stale results from replacing current page data.
+3. **Persistent favorites:** Favorites are kept in browser storage, so they remain available after a reload on that browser.
+4. **Accessible interaction:** Keyboard focus, tab navigation, accessible labels, and color contrast are considered throughout the interface.
+5. **Production token handling:** A client-side `VITE_` variable is not secret. A backend proxy is needed to protect a private API credential in production.
 
 ## ✍️ Author
 
-Designed and Created with ❤️ by princeUduma
+Designed and created by **Prince Uduma**
 
-Copyright © 2026 CineHub.
+Copyright © 2026 CineHub
